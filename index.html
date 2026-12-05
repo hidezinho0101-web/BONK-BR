@@ -1,0 +1,148 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080910">
+    <meta name="description" content="Conheça o Bonk BR, uma comunidade feita para jogar, conversar e se divertir.">
+    <title>BONK BR — Sua comunidade</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="noise"></div>
+    <div class="cursor-glow"></div>
+    <canvas id="particles"></canvas>
+
+    <header class="navbar">
+        <a href="#inicio" class="brand">
+            <span class="brand-icon">B</span>
+            <span>BONK<span class="brand-accent"> BR</span></span>
+        </a>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="#inicio">Início</a>
+            <a href="#sobre">Sobre</a>
+            <a href="https://discord.gg/jMUjcYHcrB">Comunidade</a>
+        </nav>
+
+        <a class="nav-button" href="https://discord.gg/jMUjcYHcrB">Entrar no servidor <span>↗</span></a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    </header>
+
+    <main>
+        <section class="hero" id="inicio">
+            <div class="hero-orb orb-one"></div>
+            <div class="hero-orb orb-two"></div>
+
+            <div class="hero-content">
+                <div class="eyebrow reveal">
+                    <span class="status-dot"></span>
+                    UMA COMUNIDADE. MIL POSSIBILIDADES.
+                </div>
+
+                <h1 class="hero-title reveal">
+                    NÃO É SÓ<br>
+                    UM SERVIDOR<span class="purple-dot">.</span>
+                </h1>
+
+                <p class="hero-description reveal">
+                    Bem-vindo ao <strong>Bonk BR</strong>. Um lugar para fazer amizades,
+                    compartilhar momentos e encontrar sua galera.
+                </p>
+
+                <div class="hero-actions reveal">
+                    <a href="https://discord.gg/jMUjcYHcrB" class="primary-button">
+                        CONHECER A COMUNIDADE <span>↗</span>
+                    </a>
+                    <a href="#sobre" class="secondary-button">Descobrir mais ↓</a>
+                </div>
+
+                <div class="hero-footer reveal">
+                    <span>BRASIL • COMUNIDADE • DIVERSÃO</span>
+                    <span class="scroll-indicator">SCROLL PARA EXPLORAR ↓</span>
+                </div>
+            </div>
+
+            <div class="hero-decoration">
+                <div class="decoration-ring ring-one"></div>
+                <div class="decoration-ring ring-two"></div>
+                <div class="decoration-core">B</div>
+            </div>
+        </section>
+
+        <section class="about section" id="sobre">
+            <div class="section-label reveal">01 / QUEM SOMOS</div>
+
+            <h2 class="section-title reveal">
+                MAIS QUE UM DISCORD.<br>
+                <span>UMA COMUNIDADE.</span>
+            </h2>
+
+            <p class="section-description reveal">
+                O Bonk BR é um espaço para reunir pessoas, criar histórias,
+                trocar ideias e aproveitar bons momentos juntos.
+            </p>
+
+            <div class="feature-grid">
+                <article class="feature-card reveal">
+                    <span class="feature-number">01</span>
+                    <h3>COMUNIDADE</h3>
+                    <p>Conheça pessoas novas e faça parte das conversas.</p>
+                    <span class="feature-icon">◈</span>
+                </article>
+
+                <article class="feature-card reveal">
+                    <span class="feature-number">02</span>
+                    <h3>DIVERSÃO</h3>
+                    <p>Compartilhe momentos, brincadeiras e experiências.</p>
+                    <span class="feature-icon">✳</span>
+                </article>
+
+                <article class="feature-card reveal">
+                    <span class="feature-number">03</span>
+                    <h3>CONEXÃO</h3>
+                    <p>Encontre sua galera e participe da comunidade.</p>
+                    <span class="feature-icon">⌘</span>
+                </article>
+            </div>
+        </section>
+
+        <section class="community section" id="comunidade">
+            <div class="community-card reveal">
+                <div class="community-glow"></div>
+
+                <div class="section-label">02 / SUA PRÓXIMA COMUNIDADE</div>
+
+                <h2>SEU LUGAR<br><span>É AQUI.</span></h2>
+
+                <p>Não fique de fora. Venha conhecer o Bonk BR.</p>
+
+                <a href="#" class="primary-button discord-link" target="_blank" rel="noopener noreferrer">
+                    ENTRAR NO DISCORD <span>↗</span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <a href="#inicio" class="brand">
+            <span class="brand-icon">B</span>
+            <span>BONK<span class="brand-accent"> BR</span></span>
+        </a>
+
+        <span>© 2026 BONK BR. TODOS OS DIREITOS RESERVADOS.</span>
+
+        <a href="#inicio" class="back-top">VOLTAR AO TOPO ↑</a>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
+
