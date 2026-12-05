@@ -114,3 +114,11 @@ document.addEventListener("keydown", (event) => {
         menuToggle.setAttribute("aria-expanded", "false");
     }
 });
+
+/* Interacoes extras: tilt, cursor e impacto nos cliques */
+document.querySelectorAll(".feature-card").forEach(card=>{
+ card.addEventListener("pointermove",e=>{const r=card.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;card.style.setProperty("--mx",x+"px");card.style.setProperty("--my",y+"px");if(e.pointerType!=="touch"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){const rx=((y/r.height)-.5)*-3,ry=((x/r.width)-.5)*3;card.style.transform="translateY(-5px) perspective(700px) rotateX("+rx+"deg) rotateY("+ry+"deg)"}});
+ card.addEventListener("pointerleave",()=>{card.style.transform=""});
+});
+function bonkClickBurst(x,y){const ring=document.createElement("span");ring.className="click-ripple";ring.style.left=x+"px";ring.style.top=y+"px";document.body.append(ring);ring.addEventListener("animationend",()=>ring.remove(),{once:true});for(let i=0;i<7;i++){const dot=document.createElement("i");dot.className="click-spark";dot.style.left=x+"px";dot.style.top=y+"px";const a=Math.PI*2*i/7,d=22+Math.random()*20;dot.style.setProperty("--dx",Math.cos(a)*d+"px");dot.style.setProperty("--dy",Math.sin(a)*d+"px");document.body.append(dot);dot.addEventListener("animationend",()=>dot.remove(),{once:true})}}
+document.addEventListener("pointerdown",e=>{if(!matchMedia("(prefers-reduced-motion: reduce)").matches)bonkClickBurst(e.clientX,e.clientY)});
