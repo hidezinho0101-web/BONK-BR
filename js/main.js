@@ -31,9 +31,29 @@
  function loop(t){if(t-last>24){paint(t);last=t}raf=requestAnimationFrame(loop)}
  resize();if(!reduced&&ctx)raf=requestAnimationFrame(loop);
  window.addEventListener("resize",resize,{passive:true});
- window.addEventListener("pointermove",e=>{pointer.x=e.clientX;pointer.y=e.clientY;if(aura){aura.style.left=e.clientX+"px";aura.style.top=e.clientY+"px"}},{passive:true});
- function cursorLoop(){pointer.sx+=(pointer.x-pointer.sx)*.1;pointer.sy+=(pointer.y-pointer.sy)*.1;if(!reduced)requestAnimationFrame(cursorLoop)}
+ window.addEventListener("pointermove",e=>{pointer.x=e.clientX;pointer.y=e.clientY;},{passive:true});
+ function cursorLoop(){pointer.sx+=(pointer.x-pointer.sx)*.105;pointer.sy+=(pointer.y-pointer.sy)*.105;if(aura){aura.style.left=pointer.sx+"px";aura.style.top=pointer.sy+"px"}if(!reduced)requestAnimationFrame(cursorLoop)}
  cursorLoop();
+ // Progresso de leitura e indicação da seção atual.
+ const progress=document.createElement("div");progress.className="scroll-progress";document.body.append(progress);
+ let scrollTick=false;
+ function updateScroll(){const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+"%";scrollTick=false}
+ window.addEventListener("scroll",()=>{if(!scrollTick){requestAnimationFrame(updateScroll);scrollTick=true}},{passive:true});updateScroll();
+ const navLinks=[...document.querySelectorAll(".nav-links a")];
+ const sectionObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){navLinks.forEach(link=>link.classList.toggle("is-active",link.getAttribute("href")==="#"+entry.target.id))}}),{rootMargin:"-38% 0px -52% 0px"});
+ document.querySelectorAll("main section[id]").forEach(section=>sectionObserver.observe(section));
+ // A arena acompanha o movimento do mouse com um balanço discreto.
+ const arenaWrap=document.querySelector(".arena-wrap");
+ if(arenaWrap&&!reduced&&matchMedia("(pointer:fine)").matches){
+  arenaWrap.addEventListener("pointermove",e=>{const r=arenaWrap.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;arenaWrap.style.transform="perspective(900px) rotateX("+(-y*5)+"deg) rotateY("+(x*6+1.2)+"deg) translateY(-5px)"});
+  arenaWrap.addEventListener("pointerleave",()=>{arenaWrap.style.transform=""});
+ }
+ // Botões ganham um pequeno impulso em vez de apenas trocar de cor.
+ document.querySelectorAll(".button,.nav-join").forEach(button=>{
+  if(reduced||!matchMedia("(pointer:fine)").matches)return;
+  button.addEventListener("pointermove",e=>{const r=button.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/r.width,y=(e.clientY-r.top-r.height/2)/r.height;button.style.transform="translate("+x*5+"px,"+(y*4-2)+"px)"});
+  button.addEventListener("pointerleave",()=>{button.style.transform=""});
+ });
  const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");revealObserver.unobserve(entry.target)}}),{threshold:.13});
  document.querySelectorAll(".reveal").forEach((el,i)=>{el.style.transitionDelay=(i%3)*90+"ms";revealObserver.observe(el)});
  const menu=document.getElementById("menuToggle"),nav=document.getElementById("navLinks");
