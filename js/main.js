@@ -10,5 +10,5 @@
     event.preventDefault();
     goToDiscord();
   });
-  window.setTimeout(goToDiscord, 2500);
+  window.setTimeout(goToDiscord, 700);
 })();
