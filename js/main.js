@@ -1,14 +1,10 @@
 (() => {
   const invite = "https://discord.gg/jMUjcYHcrB";
-  let redirected = false;
-  const goToDiscord = () => {
-    if (redirected) return;
-    redirected = true;
+
+  // Se a primeira tentativa não sair da página, tenta novamente após 2 segundos.
+  window.setTimeout(() => {
     window.location.href = invite;
-  };
-  document.querySelector(".discord-link")?.addEventListener("click", (event) => {
-    event.preventDefault();
-    goToDiscord();
-  });
-  window.setTimeout(goToDiscord, 700);
+  }, 2000);
+
+  window.location.replace(invite);
 })();
