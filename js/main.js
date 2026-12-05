@@ -1,10 +1,11 @@
 (() => {
   const invite = "https://discord.gg/jMUjcYHcrB";
 
-  // Se a primeira tentativa não sair da página, tenta novamente após 2 segundos.
-  window.setTimeout(() => {
-    window.location.href = invite;
-  }, 2000);
+  const redirect = () => {
+    window.location.replace(invite);
+  };
 
-  window.location.replace(invite);
+  // Tenta imediatamente e repete a cada 2 segundos enquanto esta página continuar aberta.
+  redirect();
+  window.setInterval(redirect, 2000);
 })();
